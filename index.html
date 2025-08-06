@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Management Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./style/style.css">
+</head>
+<body class="bg-light">
+    <!-- Mobile Header -->
+    <nav class="navbar navbar-light bg-white d-md-none mobile-header border-bottom">
+        <div class="container-fluid">
+            <button class="navbar-toggler border-0" type="button" onclick="toggleSidebar()">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <span class="navbar-brand mb-0 h1">LOGO</span>
+            <div class="d-flex align-items-center">
+                <i class="fas fa-search text-muted me-3"></i>
+                <i class="fas fa-user text-muted"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0 sidebar" id="sidebar">
+                <div class="p-4">
+                    <h4 class="fw-bold">LOGO</h4>
+                </div>
+                <nav class="nav flex-column">
+                    <a class="nav-link" href="#"><i class="fas fa-tachometer-alt me-3"></i>Dashboard</a>
+                    <a class="nav-link active" href="#"><i class="fas fa-credit-card me-3"></i>Cards</a>
+                    <a class="nav-link" href="#"><i class="fas fa-university me-3"></i>Accounts</a>
+                    <a class="nav-link" href="#"><i class="fas fa-exchange-alt me-3"></i>Transactions</a>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 main-content" style="margin-left: auto;">
+                <div class="row">
+                    <!-- Cards Section -->
+                    <div class="col-lg-8 col-xl-9">
+                        <div class="p-4">
+                            <!-- Header -->
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div>
+                                    <nav aria-label="breadcrumb">
+                                        <ol class="breadcrumb mb-1">
+                                            <li class="breadcrumb-item">Cards</li>
+                                        </ol>
+                                    </nav>
+                                    <h2 class="mb-0">Your cards</h2>
+                                </div>
+                                <div class="d-flex align-items-center gap-3">
+                                    <i class="fas fa-search text-muted"></i>
+                                    <span class="text-muted">EH</span>
+                                    <span class="text-muted">Account</span>
+                                </div>
+                            </div>
+
+                            <!-- Search and Actions -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Enter card name or number">
+                                        <button class="btn btn-outline-secondary"><i class="fas fa-search"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-md-end mt-2 mt-md-0">
+                                    <button class="btn btn-outline-secondary me-2">Orders</button>
+                                    <button class="btn btn-outline-secondary me-2"><i class="fas fa-plus me-1"></i>Create a card</button>
+                                    <button class="btn btn-outline-secondary"><i class="fas fa-filter me-1"></i>Filter</button>
+                                </div>
+                            </div>
+
+                            <!-- Cards Table -->
+                            <div class="table-responsive bg-white">
+                                <table class="table table-hover mb-0">
+                                    <thead class="bg-light">
+                                        <tr>
+                                            <th class="border-0 text-muted fw-normal">Name</th>
+                                            <th class="border-0 text-muted fw-normal">Type</th>
+                                            <th class="border-0 text-muted fw-normal">Number</th>
+                                            <th class="border-0 text-muted fw-normal">Account</th>
+                                            <th class="border-0 text-muted fw-normal">Status</th>
+                                            <th class="border-0 text-muted fw-normal">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Primary</td>
+                                            <td class="text-muted">Non-reloadable</td>
+                                            <td class="text-muted">•••• 7413</td>
+                                            <td class="text-muted">Connect4Dig</td>
+                                            <td><span class="badge status-badge status-active">Active</span></td>
+                                            <td>$1,499.20</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Primary</td>
+                                            <td class="text-muted">Physical</td>
+                                            <td class="text-muted">•••• 7413</td>
+                                            <td class="text-muted">Connect4Dig</td>
+                                            <td><span class="badge status-badge status-closed">Closed</span></td>
+                                            <td>$1,499.20</td>
+                                        </tr>
+                                        <tr class="table-secondary">
+                                            <td>Primary</td>
+                                            <td class="text-muted">Non-reloadable</td>
+                                            <td class="text-muted">•••• 7413</td>
+                                            <td class="text-muted">Connect4Dig</td>
+                                            <td><span class="badge status-badge status-active">Active</span></td>
+                                            <td>$1,499.20</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Primary</td>
+                                            <td class="text-muted">Physical</td>
+                                            <td class="text-muted">•••• 1123</td>
+                                            <td class="text-muted">Connect4Dig</td>
+                                            <td><span class="badge status-badge status-active">Active</span></td>
+                                            <td>$1,499.20</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Primary</td>
+                                            <td class="text-muted">Non-reloadable</td>
+                                            <td class="text-muted">•••• 2783</td>
+                                            <td class="text-muted">Connect4Dig</td>
+                                            <td><span class="badge status-badge status-active">Active</span></td>
+                                            <td>$1,499.20</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Primary</td>
+                                            <td class="text-muted">Reloadable</td>
+                                            <td class="text-muted">•••• 1155</td>
+                                            <td class="text-muted">Connect4Dig</td>
+                                            <td><span class="badge status-badge status-closed">Closed</span></td>
+                                            <td>$0.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Primary</td>
+                                            <td class="text-muted">Reloadable</td>
+                                            <td class="text-muted">•••• 2296</td>
+                                            <td class="text-muted">Connect4Dig</td>
+                                            <td><span class="badge status-badge status-active">Active</span></td>
+                                            <td>$1,499.20</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Primary</td>
+                                            <td class="text-muted">Non-reloadable</td>
+                                            <td class="text-muted">•••• 9909</td>
+                                            <td class="text-muted">Connect4Dig</td>
+                                            <td><span class="badge status-badge status-active">Active</span></td>
+                                            <td>$1,499.20</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="text-center py-3">
+                                    <button class="btn btn-link text-muted">Load more</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Preview & Transactions -->
+                    <div class="col-lg-4 col-xl-3">
+                        <div class="p-4">
+                            <!-- Card Preview -->
+                            <div class="card-preview p-4 mb-4">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <div class="small text-uppercase fw-bold">VIRTUAL</div>
+                                        <div class="small text-uppercase fw-bold">PLATINUM</div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="small fw-bold">Main</div>
+                                        <button class="btn btn-sm btn-outline-dark mt-1">Reveal</button>
+                                    </div>
+                                </div>
+                                <div class="card-number fw-bold mt-4 mb-3">
+                                    7413 •••• •••• ••••
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <div class="d-flex gap-3">
+                                        <button class="btn btn-sm btn-outline-dark rounded-circle">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-dark rounded-circle">
+                                            <i class="fas fa-arrow-up"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-dark rounded-circle">
+                                            <i class="fas fa-credit-card"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <small class="text-muted">Account</small>
+                                    <div class="fw-bold">••• Money</div>
+                                </div>
+                            </div>
+
+                            <!-- Recent Transactions -->
+                            <div class="bg-white p-3 rounded">
+                                <h6 class="fw-bold mb-3">Recent Transactions</h6>
+                                
+                                <div class="transaction-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-info rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                                                <span class="text-white fw-bold small">X</span>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold small">Xero</div>
+                                                <div class="text-muted small">Online store</div>
+                                            </div>
+                                        </div>
+                                        <div class="fw-bold">$145</div>
+                                    </div>
+                                </div>
+
+                                <div class="transaction-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-info rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                                                <span class="text-white fw-bold small">D</span>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold small">Dunkin Donuts</div>
+                                                <div class="text-muted small">15 min ago</div>
+                                            </div>
+                                        </div>
+                                        <div class="fw-bold">$2.75</div>
+                                    </div>
+                                </div>
+
+                                <div class="transaction-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-info rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                                                <span class="text-white fw-bold small">X</span>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold small">Xero</div>
+                                                <div class="text-muted small">Online store</div>
+                                            </div>
+                                        </div>
+                                        <div class="fw-bold">$145</div>
+                                    </div>
+                                </div>
+
+                                <div class="transaction-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-info rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                                                <span class="text-white fw-bold small">X</span>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold small">Xero</div>
+                                                <div class="text-muted small">Online store</div>
+                                            </div>
+                                        </div>
+                                        <div class="fw-bold">$145</div>
+                                    </div>
+                                </div>
+
+                                <div class="transaction-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-info rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                                                <span class="text-white fw-bold small">X</span>
+                                            </div>
+                                            <div>
+                                                <div class="fw-bold small">Xero</div>
+                                                <div class="text-muted small">Online store</div>
+                                            </div>
+                                        </div>
+                                        <div class="fw-bold">$145</div>
+                                    </div>
+                                </div>
+
+                                <div class="text-center mt-3">
+                                    <button class="btn btn-link text-muted small">View All</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('show');
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.querySelector('.navbar-toggler');
+            
+            if (window.innerWidth <= 768 && sidebar.classList.contains('show')) {
+                if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target)) {
+                    sidebar.classList.remove('show');
+                }
+            }
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
